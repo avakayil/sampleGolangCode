@@ -5,6 +5,8 @@ import (
 	//"image/color"
 )
 
+//in dev branch
+
 type Car struct {
 	regNum   string
 	carColor string
@@ -33,6 +35,9 @@ func (p *ParkingSpace) CheckAvailability(i int) bool {
 }
 
 func (p *ParkingSpace) AddCar(id int, car *Car) {
+	if !p.CheckAvailability(id) {
+
+	}
 	p.spots[id] = car.regNum
 	p.colorMap[car.carColor] = append(p.colorMap[car.carColor], car.regNum)
 	p.carMap[car.regNum] = id
@@ -79,12 +84,13 @@ func main() {
 	}
 	ps := new(ParkingSpace)
 	ps.ini()
-	//var ps ParkingSpace = new
-	//ps.carMap = map[string]int{}
 	for i := 0; i < 5; i++ {
 		ps.AddSpot(1)
 	}
-	ps.AddCar(2, &car)
+	if ps.CheckAvailability(2) {
+		ps.AddCar(2, &car)
+	}
+
 	ps.AddCar(1, &car2)
 	ps.AddCar(3, &car3)
 	ps.RemoveCar("KA0124")
